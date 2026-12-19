@@ -12,7 +12,7 @@ Run **three modern voice AI (text-to-speech) models** on a small home server —
 ## Quick start
 
 ```bash
-git clone <this-repo>
+git clone https://github.com/sandeepkumar1101/three-voices-cpu.git
 cd three-voices-cpu
 ./setup.sh            # installs everything (uv + 3 isolated venvs + models)
 ```
