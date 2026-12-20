@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# The emotional-range test: Hamlet's "To be, or not to be" in all three voices.
+# The emotional-range test: Hamlet's "To be, or not to be" in both voices.
 # Runs sequentially — on small RAM, never run these models in parallel.
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -7,5 +7,4 @@ TEXT="To be, or not to be, that is the question. Whether it is nobler in the min
 mkdir -p samples
 time ./speak.sh kokoro     "$TEXT" samples/hamlet-1-kokoro.wav
 time ./speak.sh chatterbox "$TEXT" samples/hamlet-2-chatterbox.wav
-time ./speak.sh qwen3      "$TEXT" samples/hamlet-3-qwen3.wav
 ls -lh samples/hamlet-*

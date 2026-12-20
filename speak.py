@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Speak text with one of the three models. Run via speak.sh (picks the venv)."""
+"""Speak text with one of the two models. Run via speak.sh (picks the venv)."""
 import argparse
 import os
 import sys
@@ -39,27 +39,7 @@ def chatterbox(text: str, out: str) -> None:
     sf.write(out, wav.squeeze().numpy(), m.sr)
 
 
-def qwen3(text: str, out: str) -> None:
-    import soundfile as sf
-    import torch
-    from qwen_tts import Qwen3TTSModel
-
-    m = Qwen3TTSModel.from_pretrained(
-        "Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice",
-        device_map="cpu",
-        dtype=torch.float32,
-        attn_implementation="eager",
-    )
-    wavs, sr = m.generate_custom_voice(
-        text=text,
-        language="English",
-        speaker="Aiden",
-        instruct="Speak naturally and expressively, like a theatre actor.",
-    )
-    sf.write(out, wavs[0], sr)
-
-
-MODELS = {"kokoro": kokoro, "chatterbox": chatterbox, "qwen3": qwen3}
+MODELS = {"kokoro": kokoro, "chatterbox": chatterbox}
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser()

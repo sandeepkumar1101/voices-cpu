@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Set up Kokoro + Chatterbox Turbo + Qwen3-TTS on a CPU-only machine.
+# Set up Kokoro + Chatterbox Turbo on a CPU-only machine.
 # Each model gets its own venv because they pin conflicting versions.
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -35,12 +35,7 @@ uv pip install --python venv-chatterbox/bin/python \
   safetensors s3tokenizer spacy-pkuseg pykakasi omegaconf huggingface-hub tokenizers
 uv pip install --python venv-chatterbox/bin/python --no-deps resemble-perth
 
-# 4. Qwen3-TTS ----------------------------------------------------------------
-echo "== Qwen3-TTS =="
-[ -d venv-qwen ] || uv venv venv-qwen --python 3.12
-uv pip install --python venv-qwen/bin/python --index-url "$TORCH_INDEX" torch torchaudio
-uv pip install --python venv-qwen/bin/python qwen-tts soundfile
 
 echo
 echo "Done. Try:  ./speak.sh kokoro \"Hello from a potato server.\" hello.wav"
-echo "Note: Chatterbox/Qwen3 download weights from Hugging Face on first run."
+echo "Note: Chatterbox downloads weights from Hugging Face on first run."
