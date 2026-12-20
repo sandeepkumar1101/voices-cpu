@@ -8,7 +8,7 @@ low-end laptop or PC too.
 | Model | Character | Speed on a small CPU |
 |---|---|---|
 | [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) | Clear, natural, everyday voice | Near-instant |
-| [Chatterbox Turbo](https://github.com/resemble-ai/chatterbox) | Expressive, can clone a voice from a short sample | ~1–3 minutes per paragraph |
+| [Chatterbox Turbo](https://huggingface.co/ResembleAI/chatterbox-turbo) | Expressive, can clone a voice from a short sample | ~1–3 minutes per paragraph |
 
 ## Quick start
 
