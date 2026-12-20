@@ -15,8 +15,8 @@ low-end laptop or PC too.
 You need `curl` and bash (Linux or macOS).
 
 ```bash
-git clone https://github.com/sandeepkumar1101/three-voices-cpu.git
-cd three-voices-cpu
+git clone https://github.com/sandeepkumar1101/voices-cpu.git
+cd voices-cpu
 ./setup.sh            # installs everything (uv + 2 isolated venvs + models)
 ```
 
